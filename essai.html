@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://stats.agencewebbot.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://stats.agencewebbot.com; base-uri 'self'; form-action 'self' https://n8n.agencewebbot.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://stats.agencewebbot.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://stats.agencewebbot.com; base-uri 'self'; form-action 'self' https://n8n.agencewebbot.com">
 <title>Demander une démo de l'assistant WhatsApp — Agence WebBot</title>
 <meta name="description" content="Demandez une démonstration de l'assistant qui répond à vos voyageurs sur WhatsApp, jour et nuit. Gratuit, sans engagement.">
 <meta name="robots" content="noindex, follow">
@@ -67,6 +67,8 @@
   .form .case a{border-bottom:1px solid var(--terre)}
   .form button.bouton{width:100%; border:0; cursor:pointer; font-family:inherit}
   .pot{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  .form .verif{background:#fff4e5; border-left:4px solid #e08a00; padding:10px 12px; margin-top:12px; font-size:15px}
+  .form .cf-turnstile{margin-top:16px; min-height:65px}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3b169aac0d82481d9a4ce8c12b3287c2"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- Statistiques sans cookie (Umami) --><script defer src="https://stats.agencewebbot.com/script.js" data-website-id="95a7c395-5d3e-48cf-8e8d-331f17772ec8" data-domains="agencewebbot.com,www.agencewebbot.com"></script><script src="/suivi-stats.js" defer></script>
@@ -110,6 +112,7 @@
     <form class="form" id="formulaire" method="post" action="https://n8n.agencewebbot.com/webhook/awb-demande-demo">
       <h2>Prêt pour vos prochaines arrivées ?</h2>
       <p class="chapo">Dites-nous combien de logements vous gérez : nous vous recontactons sous 2 jours ouvrés.</p>
+      <p class="verif" id="verif" hidden>La vérification anti-robot n'a pas abouti : votre demande n'est pas partie. Cochez la case de vérification ci-dessous puis renvoyez.</p>
       <label for="email">Votre e-mail</label>
       <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" placeholder="vous@exemple.ma">
       <label for="logements">Combien de logements gérez-vous ?</label>
@@ -127,6 +130,7 @@
       <div class="pot" aria-hidden="true"><label for="site">Ne pas remplir</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
       <label class="case"><input type="checkbox" name="accord" value="oui" required><span>J'accepte que ces informations servent à me recontacter au sujet de ma demande. Voir la <a href="/confidentialite.html">politique de confidentialité</a>.</span></label>
       <label class="case"><input type="checkbox" name="suivi" value="oui"><span>Facultatif : vous pouvez aussi m'écrire au sujet d'Atlas (un clic suffira pour arrêter).</span></label>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAFU2oJmX4J3ETWnO" data-language="fr"></div>
       <button type="submit" class="bouton">Envoyer ma demande</button>
     </form>
 
@@ -143,5 +147,7 @@ if(!f||!c||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){c.style.display=e[0].isIntersecting?'none':'';},{threshold:0.05}).observe(f);})();
 </script>
 <script src="/suivi-source.js" defer></script>
+<script>if(/[?&]verif=1/.test(location.search)){var v=document.getElementById('verif');if(v)v.hidden=false;}</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
