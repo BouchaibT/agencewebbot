@@ -162,4 +162,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://agencewebbot.com/airbnb-maroc-120-jours-loi-2026.html</loc>
+    <lastmod>2026-12-13T20:00:00+01:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
