@@ -168,4 +168,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://agencewebbot.com/aqd-kira-yawmi-maghrib.html</loc>
+    <lastmod>2026-12-13T21:00:00+01:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://agencewebbot.com/kira-yawmi-120-yawm-qanun-maghrib.html</loc>
+    <lastmod>2026-12-13T21:00:00+01:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
