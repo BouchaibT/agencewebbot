@@ -94,8 +94,9 @@ activité, sous votre responsabilité de gestionnaire du logement.</p>
 <ul>
   <li><strong>Un échange qui n'aboutit pas</strong> (demande de devis sans suite) : supprimés
   après <strong>12 mois</strong>.</li>
-  <li><strong>Conversations de voyageurs</strong> : conservées <strong>12 mois</strong> après
-  le dernier message, puis supprimées.</li>
+  <li><strong>Conversations de voyageurs</strong> : l'historique que l'assistant relit est effacé après
+  <strong>7 jours</strong> sans nouveau message ; les autres traces sont supprimées au plus tard
+  <strong>12 mois</strong> après le dernier message.</li>
   <li><strong>Demande d'arrêt d'un voyageur (STOP)</strong> : son numéro WhatsApp et la date de la demande sont conservés <strong>13 mois</strong>, uniquement pour la respecter, puis supprimés.</li>
   <li><strong>Documents comptables</strong> (factures) : <strong>10 ans</strong>, parce que
   la loi l'impose.</li>
@@ -114,10 +115,10 @@ prestataires techniques strictement nécessaires :</p>
   de mesure, tourne sur notre propre serveur, hébergé dans l'Union européenne), et pour la
   vérification anti-robot (Turnstile) du formulaire de demande de démo ;</li>
   <li>la plateforme <strong>WhatsApp de Meta</strong>, pour l'acheminement des messages ;</li>
-  <li><strong>Google (API Gemini)</strong>, qui rédige les réponses de l'assistant à partir
-  des messages des voyageurs. Nous utilisons l'offre payante : Google n'utilise pas ces
-  messages pour améliorer ses produits et ne les conserve que pour une durée limitée,
-  afin de détecter les abus.</li>
+  <li><strong>Google Cloud (Vertex AI, région Union européenne)</strong>, qui rédige les réponses de
+  l'assistant à partir des messages des voyageurs. Selon ses conditions, Google n'utilise pas ces
+  messages pour entraîner ses modèles sans notre accord ; il peut les garder en mémoire temporaire
+  24 heures au plus et les enregistrer pour détecter les abus.</li>
   <li><strong>Microsoft</strong>, qui transforme une réponse écrite en message vocal quand
   l'assistant répond à l'oral.</li>
   <li><strong>Telegram</strong>, messagerie établie hors de l'Union européenne : quand vous nous
@@ -164,7 +165,7 @@ jamais restaurée.</p>
 
 <h2>Modifications</h2>
 <p>Si cette page change, la date ci-dessous change aussi. Dernière mise à jour :
-<strong>20 novembre 2026</strong>.</p>
+<strong>22 décembre 2026</strong>.</p>
 
   </article>
 </div>
