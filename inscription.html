@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--gris);font-size:.85rem;padding:10px 22px 46
 footer a{color:var(--gris)}
 @media(max-width:640px){article{padding:28px 20px 26px;border-radius:0;margin:18px 0}h1{font-size:1.36rem}h2{font-size:1.1rem}}
 </style>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://stats.agencewebbot.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.facebook.com https://*.fbcdn.net; connect-src 'self' https://n8n.agencewebbot.com https://*.facebook.com https://stats.agencewebbot.com; frame-src https://*.facebook.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net https://stats.agencewebbot.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.facebook.com https://*.fbcdn.net; connect-src 'self' https://n8n.agencewebbot.com https://*.facebook.com https://connect.facebook.net https://stats.agencewebbot.com; frame-src https://*.facebook.com; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- Statistiques sans cookie (Umami) --><script defer src="https://stats.agencewebbot.com/script.js" data-website-id="95a7c395-5d3e-48cf-8e8d-331f17772ec8" data-domains="agencewebbot.com,www.agencewebbot.com"></script><script src="/suivi-stats.js" defer></script>
 </head>
@@ -87,14 +87,15 @@ sur votre compte, et vous pouvez retirer l'accès à tout moment.</p>
 <p>Les messages reçus de vos voyageurs ne sont jamais facturés par Meta. Meta indique aussi
 1 000 messages de service gratuits par mois et par numéro depuis le 1er octobre 2026 ; au-delà,
 et pour les messages envoyés en dehors de la fenêtre de 24 heures, ils sont facturés <strong>directement par Meta,
-sur votre compte</strong> : il faudra y ajouter un moyen de paiement dans WhatsApp Manager.
+sur votre compte</strong>. Meta demande d'ajouter un <strong>moyen de paiement</strong> à votre compte WhatsApp,
+dans WhatsApp Manager, avant de commencer : nous le vérifions avec vous avant d'activer Atlas.
 L'abonnement Atlas est facturé à part, par Agence WebBot.</p>
 
 <h2>Ce que nous enregistrons</h2>
 <ul>
   <li>Les identifiants de votre compte WhatsApp Business et de votre numéro.</li>
-  <li>Une clé d'accès délivrée par Meta, <strong>chiffrée</strong> et utilisée uniquement pour envoyer
-  les réponses d'Atlas. Personne ne la voit, pas même nos outils d'automatisation.</li>
+  <li>Une clé d'accès délivrée par Meta, <strong>chiffrée</strong> et utilisée uniquement pour faire
+  fonctionner Atlas sur votre compte (enregistrement du numéro, modèle d'alerte, envoi des messages, contrôle de l'état). Personne ne la voit, pas même nos outils d'automatisation.</li>
   <li>Le nom de votre conciergerie, votre prénom, votre courriel et le numéro qui recevra les alertes.</li>
 </ul>
 <p>Détails : <a href="/confidentialite.html">politique de confidentialité</a> ·
@@ -157,7 +158,7 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
 
   if (!pret) document.getElementById("preparation").hidden = false;
 
-  // 1. Jeton de session anti-rejeu (usage unique, 15 min)
+  // 1. Jeton de session anti-rejeu (usage unique, 60 min)
   fetch(API + "/debut", { credentials: "omit" })
     .then(function (r) { return r.json(); })
     .then(function (d) { state = d.state || null; if (!state) msg("ko", d.erreur || "Service indisponible."); majBouton(); })
@@ -165,15 +166,22 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
 
   // 2. SDK Meta
   window.fbAsyncInit = function () {
-    FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: false, version: GRAPH_SDK });
+    FB.init({ appId: APP_ID, autoLogAppEvents: false, xfbml: false, version: GRAPH_SDK });
     sdkPret = true; majBouton();
   };
   var s = document.createElement("script");
   s.async = true; s.defer = true; s.crossOrigin = "anonymous";
   s.src = "https://connect.facebook.net/fr_FR/sdk.js";
   s.onerror = function () { msg("ko", "Impossible de charger Meta. Un bloqueur de publicité peut en être la cause : désactivez-le pour cette page."); };
-  document.head.appendChild(s);
+  var sdkDemande = false;
+  function chargerMeta() { if (!sdkDemande) { sdkDemande = true; document.head.appendChild(s); } }
+  ["focusin", "input", "pointerdown"].forEach(function (e) { form.addEventListener(e, chargerMeta); });
 
+  var alerte = form.elements.numero_alerte;
+  alerte.addEventListener("input", function () {
+    var n = alerte.value.replace(/[\s.()-]/g, "").replace(/^\+/, "").replace(/^00/, "");
+    alerte.setCustomValidity(/^[1-9]\d{7,14}$/.test(n) ? "" : "Format international, ex. +212 6 12 34 56 78");
+  });
   form.addEventListener("input", majBouton);
   form.addEventListener("change", majBouton);
 
@@ -187,6 +195,7 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
     if (!d || d.type !== "WA_EMBEDDED_SIGNUP") return;
     if (/^FINISH/.test(d.event) && d.data) {
       session = d.data; tenter();
+      if (!code && sansCode) reprendre();
     } else if (d.event === "CANCEL" || d.event === "ERROR") {
       etape("meta", "erreur");
       var det = d.data || {};
@@ -197,6 +206,13 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
       envoye = false; majBouton();
     }
   });
+
+  var sansCode = false;
+  function reprendre() {
+    msg("info", "Meta a terminé, mais cette page n'a pas reçu le code (cela arrive après la page des cookies Facebook). " +
+      "Cliquez de nouveau sur le bouton et choisissez le numéro déjà créé (« Vérifié ») : il ne sera pas créé en double.");
+    majBouton();
+  }
 
   // 4. Le code ne vit que 30 s : envoi dès qu'on a le code ET les identifiants
   function tenter() {
@@ -218,9 +234,14 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
         email: f.get("email"), numero_alerte: f.get("numero_alerte"), langue: f.get("langue"),
         consentement: !!f.get("consentement")
       })
-    }).then(function (r) { return r.json().then(function (d) { return [r.ok, d]; }); })
+    }).then(function (r) { return r.json().then(function (d) { d.statut = r.status; return [r.ok, d]; }); })
       .then(function (x) {
         var ok = x[0], d = x[1];
+        if (!ok && d.statut === 400) {           // saisie refusée : « state » n'est pas consommé
+          etape("envoi", "erreur"); envoye = false; code = null; session = null; majBouton();
+          msg("ko", d.erreur + ". Corrigez puis cliquez de nouveau sur le bouton (choisissez le numéro déjà créé).");
+          return;
+        }
         if (!ok) throw new Error(d.erreur || "erreur inconnue");
         etape("envoi", "fait");
         etape("fin", d.enregistrement && d.abonnement ? "" : "erreur");
@@ -238,12 +259,18 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (bouton.disabled) return;
-    code = null; session = null; envoye = false;
+    code = null; session = null; envoye = false; sansCode = false;
     etape("meta", "encours"); etape("envoi", ""); etape("fin", "");
     msg("info", "Une fenêtre Meta s'ouvre : suivez les étapes jusqu'au bout.");
     FB.login(function (rep) {
       if (rep && rep.authResponse && rep.authResponse.code) { code = rep.authResponse.code; tenter(); }
-      else if (!session) { etape("meta", "erreur"); msg("ko", "Fenêtre Meta fermée avant la fin. Rien n'a été enregistré : vous pouvez recommencer."); }
+      else {
+        // Pas de code : la fenêtre Meta peut être encore ouverte. On n'annonce ni échec ni « rien enregistré ».
+        sansCode = true;
+        if (session) reprendre();
+        else msg("info", "Cette page n'a pas encore reçu la réponse de Meta. Si la fenêtre Meta est ouverte (page des cookies, par exemple), terminez-y les étapes sans la fermer. " +
+          "Si vous l'avez fermée, cliquez de nouveau sur le bouton ; si votre numéro a déjà été créé, choisissez-le dans la liste.");
+      }
     }, {
       config_id: CONFIG_ID, response_type: "code", override_default_response_type: true,
       extras: {}                            // vide en v4 (choix des produits dans la configuration Meta)

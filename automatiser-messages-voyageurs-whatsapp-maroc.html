@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--gris);font-size:.85rem;padding:10px 22px 46
     "name": "Bouchaib Hachmi",
     "url": "https://agencewebbot.com/mentions-legales.html"
   },
-  "dateModified": "2026-11-05T22:00:00+01:00",
+  "dateModified": "2026-12-25T17:00:00+01:00",
   "publisher": {
     "@type": "Organization",
     "name": "Agence WebBot",
@@ -127,7 +127,7 @@ footer{text-align:center;color:var(--gris);font-size:.85rem;padding:10px 22px 46
 <div class="wrap">
   <article>
 <h1>Automatiser les messages voyageurs sur WhatsApp : le guide pour les conciergeries au Maroc</h1>
-<p class="maj" style="font-size:14px;color:#6b7280;margin:6px 0 18px">Mis à jour le 5 novembre 2026</p>
+<p class="maj" style="font-size:14px;color:#6b7280;margin:6px 0 18px">Mis à jour le 25 décembre 2026</p>
     <figure class="une">
       <img src="photos/messages-voyageurs-smartphone-soir.jpg" width="1400" height="933" alt="Homme qui consulte son smartphone le soir dans la rue : les messages des voyageurs arrivent aussi après la journée de travail">
     </figure>
@@ -189,11 +189,11 @@ footer{text-align:center;color:var(--gris);font-size:.85rem;padding:10px 22px 46
 <h3>Le calendrier peut mentir</h3>
 <p>En branchant de vrais calendriers, nous avons trouvé deux défauts : avec deux calendriers ou plus, la synchronisation s'arrêtait en erreur sans rien enregistrer, et les dates bloquées (« Not available » chez Airbnb, « CLOSED » chez Booking) étaient enregistrées comme des réservations confirmées. Ces fausses réservations pouvaient débloquer la boîte à clés. Les deux défauts sont corrigés. <strong>À tester : bloquez une date, puis vérifiez que l'outil ne la traite pas comme un séjour.</strong></p>
 <h3>Un assistant peut se taire sans prévenir</h3>
-<p>Un simple droit de lecture manquant dans notre base de données a empêché l'assistant de répondre aux messages texte qui passaient par l'étape « lieux proches ». Le serveur fonctionnait, et rien ne le signalait de l'extérieur. <strong>À tester : ne vous contentez pas d'un « bonjour ». Posez une question sur chaque sujet, et faites-le régulièrement.</strong> Nous avons automatisé cette série de questions.</p>
+<p>Un simple droit de lecture manquant dans notre base de données a empêché l'assistant de répondre aux messages texte qui passaient par l'étape « lieux proches ». Le serveur fonctionnait, et rien ne le signalait de l'extérieur. <strong>À tester : ne vous contentez pas d'un « bonjour ». Posez une question sur chaque sujet, et faites-le régulièrement.</strong> Nous rejouons cette série de questions avant chaque changement.</p>
 <h3>Une réponse lente peut devenir une réponse fausse</h3>
-<p>Sur un de nos assistants de démonstration, le modèle d'IA s'est mis à répondre après plus de 75 secondes, et les réponses arrivaient décalées d'une question : le voyageur aurait lu la réponse à sa question précédente. Nous avons fixé un délai maximum de 20 secondes, avec un modèle de secours. <strong>À tester : envoyez deux questions à la suite, et vérifiez que chaque réponse correspond à la bonne.</strong></p>
+<p>Sur un de nos assistants de démonstration, le modèle d'IA s'est mis à répondre après plus de 75 secondes, et les réponses arrivaient décalées d'une question : le voyageur aurait lu la réponse à sa question précédente. Nous avons fixé un délai maximum : au-delà, le voyageur reçoit un message d'attente et la conciergerie est alertée. <strong>À tester : envoyez deux questions à la suite, et vérifiez que chaque réponse correspond à la bonne.</strong></p>
 <h3>Une coupure de deux secondes peut faire perdre un message</h3>
-<p>Lors d'un test, la connexion à WhatsApp s'est rétablie au moment de l'envoi, et la réponse à « Quel est le code wifi ? » n'est pas partie. Nous avons ajouté trois essais espacés de cinq secondes. Cette relance n'a pas encore été vérifiée sur une vraie coupure. <strong>À demander : que devient une réponse dont l'envoi échoue ?</strong></p>
+<p>Lors d'un test, la connexion à WhatsApp s'est rétablie au moment de l'envoi, et la réponse à « Quel est le code wifi ? » n'est pas partie. Quand un envoi échoue, la conciergerie est alertée. <strong>À demander : que devient une réponse dont l'envoi échoue ?</strong></p>
 <h2>Ce qu'il ne faut pas laisser à un robot</h2>
 <p>Un bon assistant se reconnaît aussi à ce qu'il refuse de faire. Les cas à transmettre à une personne :</p>
 <ul>
