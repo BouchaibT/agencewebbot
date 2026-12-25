@@ -113,6 +113,7 @@
       <h2>Prêt pour vos prochaines arrivées ?</h2>
       <p class="chapo">Dites-nous combien de logements vous gérez : nous vous recontactons sous 2 jours ouvrés.</p>
       <p class="verif" id="verif" hidden>La vérification anti-robot n'a pas abouti : votre demande n'est pas partie. Cochez la case de vérification ci-dessous puis renvoyez.</p>
+      <p class="verif" id="erreur" hidden>Votre demande n'a pas pu être envoyée. Écrivez-nous directement à <a href="mailto:contact@agencewebbot.com">contact@agencewebbot.com</a>.</p>
       <label for="email">Votre e-mail</label>
       <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" placeholder="vous@exemple.ma">
       <label for="logements">Combien de logements gérez-vous ?</label>
@@ -147,7 +148,7 @@ if(!f||!c||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){c.style.display=e[0].isIntersecting?'none':'';},{threshold:0.05}).observe(f);})();
 </script>
 <script src="/suivi-source.js" defer></script>
-<script>if(/[?&]verif=1/.test(location.search)){var v=document.getElementById('verif');if(v)v.hidden=false;}</script>
+<script>if(/[?&]verif=1/.test(location.search)){var v=document.getElementById('verif');if(v)v.hidden=false;}if(/[?&]erreur=1/.test(location.search)){var x=document.getElementById('erreur');if(x)x.hidden=false;}</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
