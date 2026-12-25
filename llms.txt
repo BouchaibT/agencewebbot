@@ -4,9 +4,9 @@
 > Agence WebBot offers Atlas, a WhatsApp assistant for short-term rental owners and property managers in Morocco. Atlas answers guests 24/7 within seconds, in writing and by voice in 8 languages, and hands over to the owner when something needs a human.
 
 ## Ce que fait Atlas
-- Répond sur WhatsApp aux questions des voyageurs : arrivée, code d'accès, wifi, panne de chauffe-eau, adresses utiles, jour et nuit, week-ends et jours fériés compris.
+- Répond sur WhatsApp aux questions des voyageurs : arrivée, wifi, panne de chauffe-eau, adresses utiles, jour et nuit, week-ends et jours fériés compris.
 - 8 langues à l'écrit et en vocal : français, arabe, anglais, espagnol, allemand, néerlandais, italien, chinois.
-- Le propriétaire garde la main : il reprend la conversation d'un message, avec tout l'échange sous les yeux.
+- Le propriétaire garde la main : il est alerté avec le message du voyageur et la réponse donnée, et peut répondre à l'alerte : Atlas transmet. Le code d'une boîte à clés n'est donné qu'au voyageur dont le numéro est enregistré sur la réservation.
 - Mise en service en trois étapes : analyse des questions réelles des voyageurs, rédaction des réponses propres au logement, test par le propriétaire avant toute décision.
 
 ## Tarifs (Maroc, en dirhams)

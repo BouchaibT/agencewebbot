@@ -223,10 +223,10 @@ encore ouverte. Écrivez-nous à <a href="mailto:contact@agencewebbot.com">conta
         var ok = x[0], d = x[1];
         if (!ok) throw new Error(d.erreur || "erreur inconnue");
         etape("envoi", "fait");
-        etape("fin", d.enregistrement && d.abonnement ? "fait" : "erreur");
-        msg("ok", "C'est fait : le numéro " + (d.numero || "") + " est relié à Atlas. " +
+        etape("fin", d.enregistrement && d.abonnement ? "" : "erreur");
+        msg("ok", "Le numéro " + (d.numero || "") + " est enregistré. Atlas ne répond pas encore : nous l'activons après la configuration de vos logements. Ne donnez pas ce numéro aux voyageurs avant notre confirmation. " +
           (d.enregistrement && d.abonnement ? "" : "Une dernière étape technique sera terminée par notre équipe. ") +
-          "Nous vous contactons pour configurer vos logements. Pensez à ajouter un moyen de paiement dans WhatsApp Manager.");
+          "Nous vous contactons pour cette configuration. Pensez à ajouter un moyen de paiement dans WhatsApp Manager.");
       })
       .catch(function (e) {
         etape("envoi", "erreur");
